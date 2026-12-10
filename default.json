@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate policy for projectcontinuum-org. A repository opts in with renovate.json: { \"extends\": [\"github>projectcontinuum-org/.github\"] }",
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
+  "timezone": "UTC",
+  "schedule": ["before 6am on Monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"],
+    "schedule": ["at any time"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "Minor and patch updates of Gradle dependencies, plugins and the wrapper share one PR",
+      "matchManagers": ["gradle", "gradle-wrapper"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "gradle non-major dependencies"
+    },
+    {
+      "description": "Minor and patch updates of npm dependencies share one PR",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm non-major dependencies"
+    },
+    {
+      "description": "Minor and patch updates of container images and Helm chart values share one PR",
+      "matchManagers": ["dockerfile", "docker-compose", "helm-values", "helmv3"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "container non-major dependencies"
+    },
+    {
+      "description": "Minor and patch updates of GitHub Actions share one PR",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github actions non-major"
+    },
+    {
+      "description": "Major updates get their own PR, clearly labelled",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major-update"]
+    }
+  ]
+}
